@@ -29,7 +29,7 @@ function transactionlistdisplay(parentlist,all_transactions) {
         const transactionlistitem = document.createElement('li')
         transactionlistitem.textContent = transaction.label + ' | ' + transaction.amount + ' | ' + transaction.date
         parentlist.appendChild(transactionlistitem)
-        const buttonX = document.createElement('Button')
+        const buttonX = document.createElement('button')
         buttonX.textContent = 'X'
         transactionlistitem.appendChild(buttonX)
         buttonX.addEventListener('click',() => removetransaction(transaction))
@@ -43,6 +43,17 @@ function removetransaction(transaction){
     all_transactions.splice(indextormove,1)
 
     refreshAndSave()
+
+}
+
+function exporttransaction(){
+    const transactionstring = JSON.stringify(all_transactions, null, 2)
+    const blob = new Blob([transactionstring], {type: "application/json"})
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = "export.json"
+    link.click()
 
 }
 
@@ -82,5 +93,7 @@ const ErrorDisplay = document.getElementById('error_display')
 const addTransactionButton = document.getElementById('add_transaction')
 addTransactionButton.addEventListener('click', addtransaction)
 const transactionlist = document.getElementById('transaction_list')
+const exportButton = document.getElementById('exporttransaction')
+exportButton.addEventListener('click', exporttransaction)
 refreshAndSave()
 
