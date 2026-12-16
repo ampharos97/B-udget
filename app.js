@@ -54,7 +54,6 @@ function exporttransaction(){
     link.href = url
     link.download = "export.json"
     link.click()
-
 }
 
 function addtransaction(){
