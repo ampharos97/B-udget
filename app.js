@@ -56,6 +56,15 @@ function exporttransaction(){
     link.click()
 }
 
+function inputtrasaction(){
+    const filereader = new FileReader()
+    filereader.addEventListener('load', () => {
+        all_transactions=JSON.parse(filereader.result)
+        refreshAndSave()
+    })
+    filereader.readAsText(inputButton.files[0])
+}
+
 function addtransaction(){
 
     if (isNaN(parseFloat(Amountinput.value))) {
@@ -94,5 +103,7 @@ addTransactionButton.addEventListener('click', addtransaction)
 const transactionlist = document.getElementById('transaction_list')
 const exportButton = document.getElementById('exporttransaction')
 exportButton.addEventListener('click', exporttransaction)
+const inputButton = document.getElementById('inputtransaction')
+inputButton.addEventListener('change', inputtrasaction)
 refreshAndSave()
 
