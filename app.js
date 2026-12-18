@@ -59,8 +59,13 @@ function exporttransaction(){
 function inputtrasaction(){
     const filereader = new FileReader()
     filereader.addEventListener('load', () => {
-        all_transactions=JSON.parse(filereader.result)
-        refreshAndSave()
+        try {
+            all_transactions=JSON.parse(filereader.result)
+            refreshAndSave()
+        } catch (error) {
+            ErrorDisplay.textContent = 'Please enter a valid JSON array file.'
+        }
+        ErrorDisplay.textContent = ''
     })
     filereader.readAsText(inputButton.files[0])
 }
