@@ -58,14 +58,22 @@ function exporttransaction(){
 
 function inputtrasaction(){
     const filereader = new FileReader()
+    
     filereader.addEventListener('load', () => {
+        let tmp_trans = []
         try {
-            all_transactions=JSON.parse(filereader.result)
+            tmp_trans = JSON.parse(filereader.result)
+            if (Array.isArray(tmp_trans)){
+            all_transactions = tmp_trans
             refreshAndSave()
+            ErrorDisplay.textContent = ''
+                }  
+            else {
+            ErrorDisplay.textContent = 'JSON file does not contain an array'
+            }
         } catch (error) {
             ErrorDisplay.textContent = 'Please enter a valid JSON array file.'
         }
-        ErrorDisplay.textContent = ''
     })
     filereader.readAsText(inputButton.files[0])
 }
