@@ -56,7 +56,7 @@ function exporttransaction(){
     link.click()
 }
 
-function inputtrasaction(){
+function importtransaction(){
     const filereader = new FileReader()
     filereader.addEventListener('load', () => {
         let tmp_trans = []
@@ -104,7 +104,9 @@ function addtransaction(){
     }
 
     all_transactions.push(temptransaction)
-
+    Labelinput.value=''
+    Amountinput.value=''
+    Dateinput.value=''
     refreshAndSave()
 }
 
@@ -127,6 +129,6 @@ const transactionlist = document.getElementById('transaction_list')
 const exportButton = document.getElementById('exporttransaction')
 exportButton.addEventListener('click', exporttransaction)
 const inputButton = document.getElementById('inputtransaction')
-inputButton.addEventListener('change', inputtrasaction)
+inputButton.addEventListener('change', importtransaction)
 refreshAndSave()
 
