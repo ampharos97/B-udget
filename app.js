@@ -63,11 +63,18 @@ function inputtrasaction(){
         try {
             tmp_trans = JSON.parse(filereader.result)
             if (Array.isArray(tmp_trans)){
-            all_transactions = tmp_trans
-            refreshAndSave()
-            ErrorDisplay.textContent = ''
-                }  
-            else {
+            let allvalid = true
+            for (const tmp_tran of tmp_trans){
+                if (isNaN(parseFloat(tmp_tran.amount))) {
+                allvalid = false
+                }}
+            if (allvalid) {
+                all_transactions = tmp_trans
+                refreshAndSave()
+                ErrorDisplay.textContent = ''
+                } else {
+                ErrorDisplay.textContent = 'JSON file is an array but not correct' 
+            }} else {
             ErrorDisplay.textContent = 'JSON file does not contain an array'
             }
         } catch (error) {
