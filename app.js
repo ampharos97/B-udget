@@ -58,7 +58,6 @@ function exporttransaction(){
 
 function inputtrasaction(){
     const filereader = new FileReader()
-    
     filereader.addEventListener('load', () => {
         let tmp_trans = []
         try {
@@ -75,7 +74,11 @@ function inputtrasaction(){
             ErrorDisplay.textContent = 'Please enter a valid JSON array file.'
         }
     })
-    filereader.readAsText(inputButton.files[0])
+    if (!inputButton.files[0]) {
+        ErrorDisplay.textContent = 'No file was selected'
+    } else {
+        filereader.readAsText(inputButton.files[0])
+    }
 }
 
 function addtransaction(){
