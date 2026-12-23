@@ -16,6 +16,20 @@ function printbudget() {
 function refreshAndSave(){
     printbudget()
 
+    all_transactions.sort((a,b) => {
+    let marker = 0
+    if (a.date < b.date) {
+        marker = 1
+    }
+    if (a.date > b.date) {
+        marker = -1
+    }
+    if (a.date == b.date) {
+        marker = 0
+    }
+    return marker
+    })
+
     transactionlistdisplay(transactionlist,all_transactions)
 
     localStorage.setItem('all_transaction', JSON.stringify(all_transactions))
