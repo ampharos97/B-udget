@@ -10,7 +10,7 @@ function budgetcalc(all_transactions) {
 }
 
 function printbudget() {
-    budgetDisplay.textContent = 'Your budget is: ' + budgetcalc(all_transactions)
+    budgetDisplay.textContent = budgetcalc(all_transactions)
 }
 
 function refreshAndSave(){
